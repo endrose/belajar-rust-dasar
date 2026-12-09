@@ -179,3 +179,218 @@ fn array_dua_dimensi(){
 
     println!("{:?}" ,matrix);
 }
+
+#[test]
+fn test_array_dua_dimensi(){
+    let data: [[i32; 2];2] = [
+        [2,3],
+        [4,5]
+    ];
+    println!("{:?}", data);
+    println!("---------------------");
+
+    // akses array dua dimensi dengan index
+    println!("{:?}", data[0]);
+
+}
+
+
+const MAXIMUM : i32 = 1000;
+// CONSTANTA
+#[test]
+fn test_constant(){
+    const MINIMUM : i32 = 100;
+    println!("Nilai minimum adalah maximum {}", MINIMUM);
+    println!("Nilai minimum adalah maximum {}", MAXIMUM);
+}
+
+// VARIABLE SCOPE
+#[test]
+fn test_variable_scope(){
+    println!("{}", MAXIMUM );
+
+    let endros = 1;
+    {
+        println!("{}", endros);
+        let armstrong = 2;
+        println!("{}",armstrong);        
+    }
+
+
+    // println!(" {}", kurniawan); error
+}
+
+
+// STACK AND HEAP
+
+
+#[test]
+fn stack_heap(){
+    function_a();
+    function_b();
+}
+
+fn function_a(){
+
+    let a = 10;
+    let b = String::from("Endros");
+
+
+    println!("{} {}", a,b);
+
+}
+
+fn function_b(){
+    let a = 10;
+    let b = String::from("Armstrong");
+
+    println!("{} {}", a,b);
+
+}
+
+
+// STRING TYPE &STR & String
+
+
+#[test]
+fn string_type(){
+    let name: &str = " Endros New Armstrong";
+    let trim: &str = name.trim();
+
+    println!("{} not using trim", name);
+
+    println!("{} with trim", trim);
+}
+
+
+#[test]
+
+fn string_type_string(){
+    let mut name: String = String::from("Endros Armstrong");
+    name.push_str(" New");
+    println!("{}", name);
+}
+
+
+// REFERENCE BOROWING
+// gunakan tanda & (&value)
+
+
+fn full_name(first_name: &String, last_name: &String) -> String{
+    format!("{} {}", first_name, last_name)
+}
+#[test]
+fn test_full_name(){
+    let first_name = String::from("Endros");
+    let last_name = String::from("New");
+
+
+    let name = full_name(&first_name,&last_name);
+
+    println!("{}", name);
+    println!("{}", first_name);
+    println!("{}", last_name)
+}
+
+
+
+fn change_value(value: &mut String){
+    value.push_str("Test");
+}
+
+#[test]
+fn test_change_value(){
+    let mut value = String::from("Endros");
+    change_value(&mut value);
+    println!(" {} ", value);
+}
+
+
+
+// Ownership
+// setiap variable harus memmpunyai owner nya 
+
+#[test]
+fn ownership_rules(){
+    let a = 10;
+
+    {
+        let b = 10;
+        println!("{}", b);
+    }
+
+    println!("{}", a);
+}
+
+// Ownership movement
+#[test]
+fn ownership_movement(){
+    let name1 = String::from("Endros Armstrong");
+
+
+    // ownership dari name1 di pindahkan ke name2
+    let name2 = name1;
+
+
+    println!("{}", name2);
+}
+
+// DATA COPY
+#[test]
+fn data_copy(){
+    let a = 10;
+    // let mut b = a;
+
+    // b = 20;
+
+    // println!("{} {}", a,b);
+    println!("{}", a);
+
+}
+
+
+
+
+#[test]
+fn data_clone(){
+    let name1 = String::from("Endros");
+    let name2 = name1.clone();
+
+    println!("{} {}",name1,name2);
+}
+
+#[test]
+fn if_expression_test(){
+    let value = 9;
+    
+    if value  >= 8{
+        println!("Good");
+    }else{
+        println!("Not Good");
+    }
+
+
+    
+}
+
+// SLICE (RANGE)
+#[test]
+fn slice_reference(){
+    let array : [i32;10] = [1,2,3,4,5,6,7,8,9,10];
+
+    let slice1:&[i32] = &array[..];
+    println!("{:?}", slice1);
+    
+
+
+    let slice2:&[i32] = &array[0..5];
+    println!("{:?}", slice2);
+
+
+    let slice3:&[i32] = &array[5..];
+    println!("{:?}", slice3);
+
+}
+
+
+
